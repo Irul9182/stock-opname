@@ -67,12 +67,12 @@
             @if ($isPending)
                 <div class="alert alert-warning small mb-0 mt-3 py-2">
                     <i class="bi bi-info-circle-fill me-1"></i>
-                    Silakan periksa rincian perbandingan stok sistem, stok fisik, selisih, dan keterangan di bawah ini sebelum menekan tombol <strong>Setujui Laporan (Approve)</strong>.
+                    Periksa perbandingan stok di bawah sebelum menyetujui laporan.
                 </div>
             @else
                 <div class="alert alert-success small mb-0 mt-3 py-2">
                     <i class="bi bi-patch-check-fill me-1"></i>
-                    Laporan ini telah <strong>disetujui</strong> oleh <strong>{{ $stockOpname->supervisor?->name ?? '-' }}</strong> pada <strong>{{ $stockOpname->tanggal_disetujui?->format('d/m/Y H:i') ?? '-' }}</strong>.
+                    Disetujui oleh <strong>{{ $stockOpname->supervisor?->name ?? '-' }}</strong> pada <strong>{{ $stockOpname->tanggal_disetujui?->format('d/m/Y H:i') ?? '-' }}</strong>.
                 </div>
             @endif
         </div>

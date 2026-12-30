@@ -1,58 +1,47 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistem Stock Opname — RPX Logistic
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web berbasis Laravel untuk mengelola jadwal stock opname, pemeriksaan stok fisik barang di warehouse, persetujuan laporan, dan cetak laporan PDF.
 
-## About Laravel
+## Role dan Wewenang
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Admin (`admin`)**: Mengelola data pengguna (khusus tambah Admin/Petugas Warehouse dan edit/hapus Petugas Warehouse), mengelola master barang, membuat jadwal stock opname, meminta hitung ulang untuk barang yang selisih, mengajukan laporan ke Supervisor, serta melihat dan mengunduh laporan PDF.
+- **Petugas Warehouse (`petugas_warehouse`)**: Menginput stok fisik barang pada jadwal aktif (`dijadwalkan`, `proses`, `hitung_ulang`), melakukan hitung ulang saat diminta Admin, serta melihat riwayat tugas dan log aktivitas pribadi di `/riwayat-tugas`.
+- **Supervisor (`supervisor`)**: Meninjau perbandingan stok sistem dan fisik pada laporan berstatus `menunggu_persetujuan`, menyetujui (approve) laporan, serta melihat dan mengunduh laporan PDF.
+- **Semua Role**: Mengubah nama, username, dan password akun sendiri di halaman `/profil` (dengan verifikasi password saat ini).
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Alur Stock Opname
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+1. Admin membuat jadwal di menu **Jadwal & Rekap Stock Opname** dan memilih barang yang akan diperiksa. Stok sistem saat itu disalin ke `stock_opname_details` dengan status `belum_diperiksa`.
+2. Petugas Warehouse membuka **Tugas Stock Opname** lalu mengisi jumlah stok fisik dan keterangan opsional. Sistem menghitung `selisih = stok_fisik - stok_sistem` serta menetapkan status `sesuai` atau `selisih`.
+3. Admin memeriksa hasil perbandingan. Jika ada selisih, Admin bisa menekan **Minta Hitung Ulang** agar petugas mengecek ulang barang tersebut.
+4. Setelah semua barang diperiksa, Admin mengajukan laporan ke Supervisor (`menunggu_persetujuan`).
+5. Supervisor memeriksa rincian dan menekan **Setujui Laporan (Approve)** untuk mengubah status menjadi `disetujui` sekaligus mencatat `supervisor_id` dan `tanggal_disetujui`.
+6. Laporan dapat difilter berdasarkan periode tanggal dan diunduh dalam format PDF melalui menu **Laporan**.
 
-## Learning Laravel
+## Instalasi Lokal
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Pastikan PHP 8.3+, Composer, dan database MySQL/MariaDB sudah aktif.
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+cp .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Sesuaikan konfigurasi database di file `.env`, lalu jalankan migrasi dan seeder:
 
-## Contributing
+```bash
+php artisan migrate
+php artisan db:seed
+php artisan serve
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Akun Awal (Seeder)
 
-## Code of Conduct
+Semua akun awal menggunakan password `password123`:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Role | Username |
+| --- | --- |
+| Admin | `admin` |
+| Petugas Warehouse | `petugas` |
+| Supervisor | `supervisor` |

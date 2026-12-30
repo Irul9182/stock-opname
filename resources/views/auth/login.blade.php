@@ -62,12 +62,12 @@
                 <i class="bi bi-boxes"></i>
             </div>
             <h1 class="h4 fw-bold mb-1">RPX Logistic</h1>
-            <p class="small text-white-50 mb-0">Sistem Informasi Stock Opname Warehouse</p>
+            <p class="small text-white-50 mb-0">Sistem Stock Opname Warehouse</p>
         </div>
 
         <div class="card-body p-4 p-md-4 bg-white">
-            <h2 class="h5 fw-semibold text-dark mb-1">Masuk ke Akun Anda</h2>
-            <p class="text-muted small mb-4">Silakan masukkan username dan password yang terdaftar.</p>
+            <h2 class="h5 fw-semibold text-dark mb-1">Masuk</h2>
+            <p class="text-muted small mb-4">Masukkan username dan password akun Anda.</p>
 
             @if (session('success'))
                 <div class="alert alert-success alert-dismissible fade show d-flex align-items-center gap-2 small" role="alert">
@@ -141,7 +141,7 @@
                             autocomplete="current-password"
                             required
                         >
-                        <button class="btn btn-outline-secondary" type="button" id="togglePassword" title="Tampilkan/Sembunyikan Password">
+                        <button class="btn btn-outline-secondary" type="button" id="togglePassword" title="Lihat password">
                             <i class="bi bi-eye" id="togglePasswordIcon"></i>
                         </button>
                     </div>

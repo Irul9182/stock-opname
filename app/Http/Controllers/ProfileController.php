@@ -11,9 +11,6 @@ use Illuminate\View\View;
 
 class ProfileController extends Controller
 {
-    /**
-     * Menampilkan halaman Profil Saya untuk user yang sedang login.
-     */
     public function edit(Request $request): View
     {
         return view('profile.edit', [
@@ -21,10 +18,6 @@ class ProfileController extends Controller
         ]);
     }
 
-    /**
-     * Memperbarui profil akun milik sendiri (name, username, dan opsional password).
-     * Kolom role tidak pernah boleh diubah melalui form ini.
-     */
     public function update(Request $request): RedirectResponse
     {
         $user = $request->user();
@@ -47,10 +40,10 @@ class ProfileController extends Controller
         $validated = $request->validate($rules, [
             'name.required' => 'Nama lengkap wajib diisi.',
             'username.required' => 'Username wajib diisi.',
-            'username.unique' => 'Username sudah digunakan oleh akun lain.',
-            'current_password.required' => 'Password saat ini wajib diisi untuk menyimpan perubahan username atau password.',
-            'current_password.current_password' => 'Password saat ini yang Anda masukkan salah.',
-            'password.min' => 'Password baru minimal terdiri dari 8 karakter.',
+            'username.unique' => 'Username sudah dipakai akun lain.',
+            'current_password.required' => 'Password saat ini wajib diisi jika mengubah username atau password.',
+            'current_password.current_password' => 'Password saat ini salah.',
+            'password.min' => 'Password baru minimal 8 karakter.',
             'password.confirmed' => 'Konfirmasi password baru tidak cocok.',
         ]);
 
@@ -68,28 +61,28 @@ class ProfileController extends Controller
         }
 
         if ($isPasswordFilled) {
-            $changes[] = 'password diperbarui';
+            $changes[] = 'password diganti';
             $updateData['password'] = Hash::make($validated['password']);
         }
 
         if ($updateData === []) {
             return redirect()
                 ->route('profile.edit')
-                ->with('success', 'Tidak ada perubahan pada informasi akun Anda.');
+                ->with('success', 'Tidak ada perubahan yang disimpan.');
         }
 
-        // Hanya izinkan pembaruan atribut yang aman; role tidak pernah diubah di sini.
+        // Kolom role sengaja tidak disertakan agar tidak bisa diubah dari form profil.
         $user->update($updateData);
 
         ActivityLog::record(
             $user->id,
             'ubah_profil',
-            'Memperbarui informasi akun sendiri: ' . implode(', ', $changes) . '.'
+            'Mengubah profil: ' . implode(', ', $changes) . '.'
         );
 
         return redirect()
             ->route('profile.edit')
-            ->with('success', 'Profil akun Anda berhasil diperbarui.')
+            ->with('success', 'Profil berhasil diperbarui.')
             ->with('profile_updated', true);
     }
 }

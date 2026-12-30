@@ -39,12 +39,12 @@
             @if ($isRecountMode)
                 <div class="alert alert-warning small mb-0 mt-3">
                     <i class="bi bi-exclamation-triangle-fill me-1"></i>
-                    <strong>Permintaan Hitung Ulang:</strong> Admin meminta pemeriksaan ulang pada <strong>{{ $hitungUlangCount }}</strong> barang yang ditandai warna kuning di bawah. Silakan periksa kembali fisik barang di lokasi penyimpanan dan masukkan jumlah aktual terbaru.
+                    Admin meminta hitung ulang untuk <strong>{{ $hitungUlangCount }}</strong> barang yang ditandai kuning. Cek ulang fisiknya di rak lalu isi jumlah terbaru.
                 </div>
             @else
                 <div class="alert alert-info small mb-0 mt-3 py-2">
                     <i class="bi bi-info-circle me-1"></i>
-                    Masukkan hasil perhitungan <strong>stok fisik aktual</strong> untuk setiap barang beserta keterangan tambahan jika diperlukan (misal: barang rusak, salah rak, dll.). Selisih akan dihitung otomatis oleh sistem saat disimpan.
+                    Isi stok fisik sesuai jumlah di rak. Keterangan opsional (misal barang rusak atau pindah rak), dan selisih dihitung otomatis.
                 </div>
             @endif
         </div>
@@ -52,7 +52,7 @@
 
     @if ($errors->any())
         <div class="alert alert-danger small">
-            <div class="fw-semibold mb-1"><i class="bi bi-exclamation-triangle-fill me-1"></i> Periksa kembali input Anda:</div>
+            <div class="fw-semibold mb-1"><i class="bi bi-exclamation-triangle-fill me-1"></i> Ada input yang belum valid:</div>
             <ul class="mb-0 ps-3">
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
@@ -154,11 +154,11 @@
             <div class="card-footer bg-white border-top py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
                 <div class="small text-muted">
                     <i class="bi bi-calculator me-1"></i>
-                    Sistem akan menghitung <code>selisih = stok_fisik - stok_sistem</code> secara otomatis setelah disimpan.
+                    Selisih dihitung otomatis dari <code>stok_fisik - stok_sistem</code>.
                 </div>
                 <button type="submit" class="btn {{ $isRecountMode ? 'btn-warning text-dark fw-semibold' : 'btn-primary' }}">
                     <i class="bi bi-save me-1"></i>
-                    {{ $isRecountMode ? 'Simpan Hasil Hitung Ulang' : 'Simpan Hasil Pemeriksaan' }}
+                    {{ $isRecountMode ? 'Simpan Hitung Ulang' : 'Simpan Pemeriksaan' }}
                 </button>
             </div>
         </div>

@@ -103,7 +103,6 @@
         };
     @endphp
 
-    {{-- Sidebar Desktop --}}
     <aside class="sidebar-desktop d-none d-lg-flex">
         <div class="sidebar-brand d-flex align-items-center gap-2">
             <div class="bg-primary bg-gradient text-white rounded-3 d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;">
@@ -215,7 +214,6 @@
         </div>
     </aside>
 
-    {{-- Sidebar Mobile (Offcanvas) --}}
     <div class="offcanvas offcanvas-start sidebar-offcanvas d-lg-none" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
         <div class="offcanvas-header border-bottom border-secondary border-opacity-25">
             <div class="d-flex align-items-center gap-2" id="mobileSidebarLabel">
@@ -325,7 +323,6 @@
         </div>
     </div>
 
-    {{-- Main Content Area --}}
     <div class="main-wrapper">
         <header class="topbar d-flex align-items-center justify-content-between sticky-top">
             <div class="d-flex align-items-center gap-3">
@@ -547,10 +544,10 @@
                         items
                     );
                 } catch (e) {
-                    swalOptions.text = form.dataset.swalText || 'Apakah Anda yakin ingin melanjutkan tindakan ini?';
+                    swalOptions.text = form.dataset.swalText || 'Lanjutkan tindakan ini?';
                 }
             } else {
-                swalOptions.text = form.dataset.swalText || 'Apakah Anda yakin ingin melanjutkan tindakan ini?';
+                swalOptions.text = form.dataset.swalText || 'Lanjutkan tindakan ini?';
             }
 
             Swal.fire(swalOptions).then(function (result) {

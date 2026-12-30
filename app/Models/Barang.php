@@ -17,11 +17,7 @@ class Barang extends Model
 {
     use HasFactory;
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
+    /** @return array<string, string> */
     protected function casts(): array
     {
         return [
@@ -29,11 +25,7 @@ class Barang extends Model
         ];
     }
 
-    /**
-     * Detail stock opname yang terkait dengan barang ini.
-     *
-     * @return HasMany<StockOpnameDetail, $this>
-     */
+    /** @return HasMany<StockOpnameDetail, $this> */
     public function stockOpnameDetails(): HasMany
     {
         return $this->hasMany(StockOpnameDetail::class, 'barang_id');

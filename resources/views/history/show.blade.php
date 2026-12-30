@@ -96,7 +96,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="7" class="text-center text-muted py-4">Tidak ada data barang yang diperiksa.</td>
+                                <td colspan="7" class="text-center text-muted py-4">Belum ada barang yang diperiksa.</td>
                             </tr>
                         @endforelse
                     </tbody>

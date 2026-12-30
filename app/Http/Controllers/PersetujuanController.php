@@ -10,19 +10,12 @@ use Illuminate\View\View;
 
 class PersetujuanController extends Controller
 {
-    /**
-     * Status yang relevan untuk halaman persetujuan Supervisor.
-     *
-     * @var list<string>
-     */
+    /** @var list<string> */
     private const REVIEW_STATUSES = ['menunggu_persetujuan', 'disetujui'];
 
-    /**
-     * Menampilkan daftar stock opname berstatus menunggu_persetujuan dan disetujui.
-     */
     public function index(Request $request): View
     {
-        abort_if($request->user()?->role !== 'supervisor', 403, 'Hanya Supervisor yang berwenang mengakses halaman persetujuan laporan.');
+        abort_if($request->user()?->role !== 'supervisor', 403, 'Hanya Supervisor yang boleh membuka halaman persetujuan.');
 
         $status = trim((string) $request->input('status', ''));
 
@@ -46,17 +39,14 @@ class PersetujuanController extends Controller
         ]);
     }
 
-    /**
-     * Menampilkan detail perbandingan stok untuk ditinjau dan disetujui Supervisor.
-     */
     public function show(Request $request, StockOpname $stockOpname): View|RedirectResponse
     {
-        abort_if($request->user()?->role !== 'supervisor', 403, 'Hanya Supervisor yang berwenang mengakses halaman persetujuan laporan.');
+        abort_if($request->user()?->role !== 'supervisor', 403, 'Hanya Supervisor yang boleh membuka halaman persetujuan.');
 
         if (! in_array($stockOpname->status, self::REVIEW_STATUSES, true)) {
             return redirect()
                 ->route('persetujuan.index')
-                ->with('error', 'Laporan ini belum diajukan ke Supervisor atau tidak tersedia untuk persetujuan.');
+                ->with('error', 'Laporan ini belum diajukan ke Supervisor.');
         }
 
         $stockOpname->load([
@@ -94,17 +84,14 @@ class PersetujuanController extends Controller
         ]);
     }
 
-    /**
-     * Menyetujui (Approve) laporan stock opname.
-     */
     public function approve(Request $request, StockOpname $stockOpname): RedirectResponse
     {
-        abort_if($request->user()?->role !== 'supervisor', 403, 'Hanya Supervisor yang berwenang menyetujui laporan stock opname.');
+        abort_if($request->user()?->role !== 'supervisor', 403, 'Hanya Supervisor yang boleh menyetujui laporan.');
 
         if ($stockOpname->status !== 'menunggu_persetujuan') {
             return redirect()
                 ->route('persetujuan.show', $stockOpname)
-                ->with('error', 'Hanya laporan berstatus Menunggu Persetujuan yang dapat disetujui.');
+                ->with('error', 'Laporan ini tidak dalam status Menunggu Persetujuan.');
         }
 
         $stockOpname->update([
@@ -116,12 +103,12 @@ class PersetujuanController extends Controller
         ActivityLog::record(
             $request->user()->id,
             'setujui_laporan',
-            "Menyetujui (Approve) laporan stock opname #{$stockOpname->id} tanggal {$stockOpname->tanggal_jadwal?->format('d/m/Y')}.",
+            "Menyetujui laporan opname #{$stockOpname->id} ({$stockOpname->tanggal_jadwal?->format('d/m/Y')}).",
             $stockOpname->id
         );
 
         return redirect()
             ->route('persetujuan.show', $stockOpname)
-            ->with('success', 'Laporan stock opname berhasil disetujui.');
+            ->with('success', 'Laporan disetujui.');
     }
 }

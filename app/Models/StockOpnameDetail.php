@@ -22,11 +22,7 @@ class StockOpnameDetail extends Model
 {
     use HasFactory;
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
+    /** @return array<string, string> */
     protected function casts(): array
     {
         return [
@@ -37,31 +33,19 @@ class StockOpnameDetail extends Model
         ];
     }
 
-    /**
-     * Header stock opname induk.
-     *
-     * @return BelongsTo<StockOpname, $this>
-     */
+    /** @return BelongsTo<StockOpname, $this> */
     public function stockOpname(): BelongsTo
     {
         return $this->belongsTo(StockOpname::class, 'stock_opname_id');
     }
 
-    /**
-     * Barang yang diopname pada detail ini.
-     *
-     * @return BelongsTo<Barang, $this>
-     */
+    /** @return BelongsTo<Barang, $this> */
     public function barang(): BelongsTo
     {
         return $this->belongsTo(Barang::class, 'barang_id');
     }
 
-    /**
-     * Petugas Warehouse yang memeriksa stok fisik barang ini.
-     *
-     * @return BelongsTo<User, $this>
-     */
+    /** @return BelongsTo<User, $this> */
     public function petugas(): BelongsTo
     {
         return $this->belongsTo(User::class, 'petugas_id');

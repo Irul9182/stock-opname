@@ -10,9 +10,6 @@ use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    /**
-     * Menampilkan halaman dashboard sesuai role pengguna yang sedang login.
-     */
     public function index(Request $request): View
     {
         $user = $request->user();

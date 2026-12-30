@@ -9,7 +9,7 @@
             <div class="card border-0 shadow-sm">
                 <div class="card-header bg-white border-bottom py-3 d-flex align-items-center justify-content-between">
                     <h2 class="h6 fw-bold mb-0">
-                        <i class="bi bi-person-plus text-primary me-1"></i> Form Tambah Pengguna Baru
+                        <i class="bi bi-person-plus text-primary me-1"></i> Tambah Pengguna
                     </h2>
                     <a href="{{ route('users.index') }}" class="btn btn-outline-secondary btn-sm">
                         <i class="bi bi-arrow-left me-1"></i> Kembali
@@ -66,7 +66,7 @@
                                     <option value="petugas_warehouse" {{ old('role') === 'petugas_warehouse' ? 'selected' : '' }}>Petugas Warehouse</option>
                                     <option value="admin" {{ old('role') === 'admin' ? 'selected' : '' }}>Admin</option>
                                 </select>
-                                <div class="form-text small">Role Supervisor tidak dapat dibuat oleh Admin.</div>
+                                <div class="form-text small">Akun Supervisor tidak dibuat dari halaman ini.</div>
                                 @error('role')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
@@ -105,7 +105,7 @@
                         <div class="d-flex justify-content-end gap-2">
                             <a href="{{ route('users.index') }}" class="btn btn-light border">Batal</a>
                             <button type="submit" class="btn btn-primary">
-                                <i class="bi bi-save me-1"></i> Simpan Pengguna
+                                <i class="bi bi-save me-1"></i> Simpan
                             </button>
                         </div>
                     </form>

@@ -10,9 +10,6 @@ use Illuminate\View\View;
 
 class BarangController extends Controller
 {
-    /**
-     * Menampilkan daftar barang dengan fitur pencarian dan pagination.
-     */
     public function index(Request $request): View
     {
         $search = trim((string) $request->input('search', ''));
@@ -34,17 +31,11 @@ class BarangController extends Controller
         ]);
     }
 
-    /**
-     * Menampilkan form tambah barang baru.
-     */
     public function create(): View
     {
         return view('barangs.create');
     }
 
-    /**
-     * Menyimpan data barang baru.
-     */
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
@@ -54,24 +45,21 @@ class BarangController extends Controller
             'stok_sistem' => ['required', 'integer', 'min:0'],
         ], [
             'kode_barang.required' => 'Kode barang wajib diisi.',
-            'kode_barang.unique' => 'Kode barang sudah terdaftar. Gunakan kode barang yang unik.',
+            'kode_barang.unique' => 'Kode barang sudah dipakai.',
             'nama_barang.required' => 'Nama barang wajib diisi.',
             'lokasi_penyimpanan.required' => 'Lokasi penyimpanan wajib diisi.',
             'stok_sistem.required' => 'Stok sistem wajib diisi.',
             'stok_sistem.integer' => 'Stok sistem harus berupa angka bulat.',
-            'stok_sistem.min' => 'Stok sistem tidak boleh kurang dari 0.',
+            'stok_sistem.min' => 'Stok sistem minimal 0.',
         ]);
 
         Barang::create($validated);
 
         return redirect()
             ->route('barangs.index')
-            ->with('success', 'Data barang baru berhasil ditambahkan.');
+            ->with('success', 'Barang berhasil ditambahkan.');
     }
 
-    /**
-     * Menampilkan form edit barang.
-     */
     public function edit(Barang $barang): View
     {
         return view('barangs.edit', [
@@ -79,9 +67,6 @@ class BarangController extends Controller
         ]);
     }
 
-    /**
-     * Memperbarui data barang.
-     */
     public function update(Request $request, Barang $barang): RedirectResponse
     {
         $validated = $request->validate([
@@ -91,24 +76,21 @@ class BarangController extends Controller
             'stok_sistem' => ['required', 'integer', 'min:0'],
         ], [
             'kode_barang.required' => 'Kode barang wajib diisi.',
-            'kode_barang.unique' => 'Kode barang sudah digunakan oleh barang lain.',
+            'kode_barang.unique' => 'Kode barang sudah dipakai barang lain.',
             'nama_barang.required' => 'Nama barang wajib diisi.',
             'lokasi_penyimpanan.required' => 'Lokasi penyimpanan wajib diisi.',
             'stok_sistem.required' => 'Stok sistem wajib diisi.',
             'stok_sistem.integer' => 'Stok sistem harus berupa angka bulat.',
-            'stok_sistem.min' => 'Stok sistem tidak boleh kurang dari 0.',
+            'stok_sistem.min' => 'Stok sistem minimal 0.',
         ]);
 
         $barang->update($validated);
 
         return redirect()
             ->route('barangs.index')
-            ->with('success', 'Data barang berhasil diperbarui.');
+            ->with('success', 'Data barang diperbarui.');
     }
 
-    /**
-     * Menghapus data barang.
-     */
     public function destroy(Barang $barang): RedirectResponse
     {
         $namaBarang = $barang->nama_barang;
@@ -116,6 +98,6 @@ class BarangController extends Controller
 
         return redirect()
             ->route('barangs.index')
-            ->with('success', "Data barang \"{$namaBarang}\" berhasil dihapus.");
+            ->with('success', "Barang \"{$namaBarang}\" dihapus.");
     }
 }

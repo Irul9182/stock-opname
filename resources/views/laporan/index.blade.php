@@ -4,7 +4,6 @@
 @section('page-title', 'Laporan & Riwayat Stock Opname')
 
 @section('content')
-    {{-- Filter & Pencarian --}}
     <div class="card border-0 shadow-sm mb-4">
         <div class="card-body p-3 p-md-4">
             <form method="GET" action="{{ route('laporan.index') }}">
@@ -61,14 +60,13 @@
         </div>
     </div>
 
-    {{-- Tabel Riwayat Laporan --}}
     <div class="card border-0 shadow-sm">
         <div class="card-header bg-white border-bottom py-3 d-flex align-items-center justify-content-between flex-wrap gap-2">
             <div>
                 <h2 class="h6 fw-bold mb-0">
                     <i class="bi bi-file-earmark-bar-graph text-primary me-1"></i> Riwayat Kegiatan Stock Opname
                 </h2>
-                <div class="small text-muted">Lihat rincian hasil pemeriksaan atau cetak laporan dalam format PDF.</div>
+                <div class="small text-muted">Lihat rincian opname atau unduh laporan PDF.</div>
             </div>
             <span class="badge text-bg-light border">{{ $stockOpnames->total() }} riwayat</span>
         </div>
@@ -149,7 +147,7 @@
                             <tr>
                                 <td colspan="7" class="text-center text-muted py-5">
                                     <i class="bi bi-file-earmark-x fs-2 d-block mb-2 text-secondary"></i>
-                                    Tidak ditemukan riwayat stock opname sesuai filter yang dipilih.
+                                    Tidak ada riwayat yang cocok dengan filter.
                                 </td>
                             </tr>
                         @endforelse

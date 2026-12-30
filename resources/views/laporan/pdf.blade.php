@@ -202,17 +202,15 @@
         };
     @endphp
 
-    {{-- Kop Surat RPX Logistic --}}
     <div class="header-box">
         <div class="header-accent">
             <div class="company-name">RPX LOGISTIC</div>
-            <div class="company-sub">Divisi Warehouse &amp; Inventory Control &mdash; Sistem Informasi Stock Opname</div>
+            <div class="company-sub">Warehouse &amp; Inventory Control &mdash; Laporan Stock Opname</div>
         </div>
     </div>
 
     <div class="report-title">Laporan Hasil Stock Opname Barang</div>
 
-    {{-- Informasi Dokumen --}}
     <table class="meta-table">
         <tr>
             <td class="meta-label">Nomor Laporan</td>
@@ -243,7 +241,6 @@
         </tr>
     </table>
 
-    {{-- Ringkasan Angka --}}
     <table class="summary-table">
         <tr>
             <td>
@@ -265,7 +262,6 @@
         </tr>
     </table>
 
-    {{-- Tabel Detail Barang --}}
     <table class="data-table">
         <thead>
             <tr>
@@ -315,13 +311,12 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="9" class="text-center text-muted">Tidak ada data barang pada laporan ini.</td>
+                    <td colspan="9" class="text-center text-muted">Tidak ada data barang.</td>
                 </tr>
             @endforelse
         </tbody>
     </table>
 
-    {{-- Kolom Tanda Tangan --}}
     <div class="signature-wrapper">
         <table class="signature-table">
             <tr>
@@ -348,7 +343,7 @@
     </div>
 
     <div class="footer-note">
-        Dokumen ini dihasilkan secara otomatis oleh Sistem Stock Opname RPX Logistic pada {{ $printedAt->format('d/m/Y H:i') }} oleh {{ $printedBy }}.
+        Dicetak pada {{ $printedAt->format('d/m/Y H:i') }} oleh {{ $printedBy }} &mdash; Stock Opname RPX Logistic.
     </div>
 </body>
 </html>

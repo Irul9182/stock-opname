@@ -9,9 +9,9 @@
             <div class="row g-2 align-items-center justify-content-between">
                 <div class="col-12 col-md-5">
                     <h2 class="h6 fw-bold mb-0">
-                        <i class="bi bi-box-seam text-primary me-1"></i> Master Data Barang
+                        <i class="bi bi-box-seam text-primary me-1"></i> Daftar Barang
                     </h2>
-                    <div class="small text-muted">Kelola daftar barang, lokasi penyimpanan, dan stok sistem warehouse.</div>
+                    <div class="small text-muted">Daftar barang, lokasi rak, dan stok sistem.</div>
                 </div>
                 <div class="col-12 col-md-7">
                     <div class="d-flex flex-column flex-sm-row gap-2 justify-content-md-end">
@@ -87,7 +87,7 @@
                                             class="d-inline js-swal-confirm"
                                             data-swal-icon="warning"
                                             data-swal-title="Hapus Data Barang?"
-                                            data-swal-text="Barang {{ $barang->kode_barang }} - {{ $barang->nama_barang }} akan dihapus secara permanen."
+                                            data-swal-text="Barang {{ $barang->kode_barang }} - {{ $barang->nama_barang }} akan dihapus permanen."
                                             data-swal-confirm-text="Ya, Hapus"
                                             data-swal-cancel-text="Batal"
                                             data-swal-confirm-color="#dc3545"
@@ -107,9 +107,9 @@
                                 <td colspan="6" class="text-center text-muted py-5">
                                     <i class="bi bi-box-seam fs-2 d-block mb-2 text-secondary"></i>
                                     @if ($search !== '')
-                                        Tidak ada barang yang cocok dengan kata kunci <strong>"{{ $search }}"</strong>.
+                                        Barang dengan kata kunci <strong>"{{ $search }}"</strong> tidak ditemukan.
                                     @else
-                                        Belum ada data barang. Klik <strong>Tambah Barang</strong> untuk menambahkan data baru.
+                                        Belum ada data barang.
                                     @endif
                                 </td>
                             </tr>

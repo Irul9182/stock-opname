@@ -40,9 +40,9 @@
             <div class="card border-0 shadow-sm">
                 <div class="card-header bg-white border-bottom py-3">
                     <h3 class="h6 fw-bold mb-0">
-                        <i class="bi bi-person-gear text-primary me-1"></i> Pengaturan Informasi Akun &amp; Keamanan
+                        <i class="bi bi-person-gear text-primary me-1"></i> Informasi Akun
                     </h3>
-                    <div class="small text-muted">Anda dapat memperbarui nama, username, dan password akun Anda secara mandiri.</div>
+                    <div class="small text-muted">Ubah nama, username, atau password akun Anda.</div>
                 </div>
 
                 <div class="card-body p-4">
@@ -89,7 +89,6 @@
                             </div>
                         </div>
 
-                        {{-- Role ditampilkan read-only untuk mencegah eskalasi hak akses --}}
                         <div class="mb-4">
                             <label class="form-label fw-medium small d-block">Role Akun</label>
                             <div>
@@ -101,7 +100,7 @@
 
                         <div class="alert alert-light border small text-muted mb-3">
                             <i class="bi bi-shield-lock text-primary me-1"></i>
-                            <strong>Verifikasi Keamanan:</strong> Masukkan <strong>Password Saat Ini</strong> apabila Anda mengubah <em>username</em> atau ingin mengganti <em>password</em>. Biarkan kolom password baru kosong jika tidak ingin mengganti password.
+                            Isi password saat ini jika ingin mengganti username atau password. Kosongkan password baru jika tidak diubah.
                         </div>
 
                         <div class="mb-3">
@@ -114,7 +113,7 @@
                                     id="current_password"
                                     name="current_password"
                                     class="form-control @error('current_password') is-invalid @enderror"
-                                    placeholder="Masukkan password saat ini untuk verifikasi"
+                                    placeholder="Password saat ini"
                                     autocomplete="current-password"
                                 >
                                 <button class="btn btn-outline-secondary toggle-pwd-btn" type="button" data-target="current_password" title="Lihat/Sembunyikan">
@@ -168,7 +167,7 @@
                         <div class="d-flex justify-content-end gap-2">
                             <a href="{{ route('dashboard') }}" class="btn btn-light border">Batal</a>
                             <button type="submit" class="btn btn-primary fw-semibold">
-                                <i class="bi bi-save me-1"></i> Simpan Perubahan Profil
+                                <i class="bi bi-save me-1"></i> Simpan Perubahan
                             </button>
                         </div>
                     </form>
@@ -219,7 +218,7 @@
             : '<span class="badge text-bg-light border text-muted">Tidak diubah</span>';
 
         const html = `
-            <p class="text-muted small mb-3">Periksa kembali ringkasan perubahan profil Anda sebelum disimpan:</p>
+            <p class="text-muted small mb-3">Cek perubahan profil sebelum disimpan:</p>
             <div class="bg-light border rounded-3 p-3 text-start small">
                 <div class="d-flex justify-content-between align-items-start gap-2 pb-2 mb-2 border-bottom">
                     <span class="text-muted">Nama Lengkap</span>
@@ -258,7 +257,7 @@
     @if (session('profile_updated'))
         Swal.fire({
             icon: 'success',
-            title: 'Profil Berhasil Diperbarui',
+            title: 'Profil Tersimpan',
             text: @json(session('success')),
             confirmButtonColor: '#198754',
             confirmButtonText: 'OK',

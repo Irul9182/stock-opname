@@ -11,9 +11,6 @@ use Illuminate\View\View;
 
 class UserController extends Controller
 {
-    /**
-     * Menampilkan daftar seluruh pengguna.
-     */
     public function index(Request $request): View
     {
         $search = trim((string) $request->input('search', ''));
@@ -35,23 +32,17 @@ class UserController extends Controller
         ]);
     }
 
-    /**
-     * Menampilkan form tambah pengguna baru (hanya role admin atau petugas_warehouse).
-     */
     public function create(): View
     {
         return view('users.create');
     }
 
-    /**
-     * Menyimpan data pengguna baru. Admin tidak boleh membuat akun supervisor.
-     */
     public function store(Request $request): RedirectResponse
     {
         abort_if(
             $request->input('role') === 'supervisor',
             403,
-            'Admin tidak memiliki izin untuk membuat akun dengan role Supervisor.'
+            'Admin tidak boleh membuat akun Supervisor.'
         );
 
         $validated = $request->validate([
@@ -62,12 +53,12 @@ class UserController extends Controller
         ], [
             'name.required' => 'Nama lengkap wajib diisi.',
             'username.required' => 'Username wajib diisi.',
-            'username.unique' => 'Username sudah digunakan, silakan pilih username lain.',
+            'username.unique' => 'Username sudah dipakai.',
             'password.required' => 'Password wajib diisi.',
-            'password.min' => 'Password minimal terdiri dari 8 karakter.',
+            'password.min' => 'Password minimal 8 karakter.',
             'password.confirmed' => 'Konfirmasi password tidak cocok.',
-            'role.required' => 'Role pengguna wajib dipilih.',
-            'role.in' => 'Role yang diperbolehkan hanya Admin atau Petugas Warehouse.',
+            'role.required' => 'Role wajib dipilih.',
+            'role.in' => 'Role hanya boleh Admin atau Petugas Warehouse.',
         ]);
 
         User::create([
@@ -79,12 +70,9 @@ class UserController extends Controller
 
         return redirect()
             ->route('users.index')
-            ->with('success', 'Data pengguna baru berhasil ditambahkan.');
+            ->with('success', 'Pengguna berhasil ditambahkan.');
     }
 
-    /**
-     * Menampilkan form edit pengguna (hanya diperbolehkan untuk akun petugas_warehouse).
-     */
     public function edit(Request $request, User $user): View
     {
         $this->ensureAdminCanManageTarget($user);
@@ -94,9 +82,6 @@ class UserController extends Controller
         ]);
     }
 
-    /**
-     * Memperbarui data pengguna petugas_warehouse (tanpa mengubah username/password dan tidak bisa ke supervisor).
-     */
     public function update(Request $request, User $user): RedirectResponse
     {
         $this->ensureAdminCanManageTarget($user);
@@ -104,7 +89,7 @@ class UserController extends Controller
         abort_if(
             $request->input('role') === 'supervisor',
             403,
-            'Admin tidak diperbolehkan mengubah role pengguna menjadi Supervisor.'
+            'Admin tidak boleh mengubah role menjadi Supervisor.'
         );
 
         $validated = $request->validate([
@@ -112,11 +97,11 @@ class UserController extends Controller
             'role' => ['required', Rule::in(['petugas_warehouse', 'admin'])],
         ], [
             'name.required' => 'Nama lengkap wajib diisi.',
-            'role.required' => 'Role pengguna wajib dipilih.',
-            'role.in' => 'Role yang diperbolehkan hanya Petugas Warehouse atau Admin.',
+            'role.required' => 'Role wajib dipilih.',
+            'role.in' => 'Role hanya boleh Petugas Warehouse atau Admin.',
         ]);
 
-        // Username & password tidak boleh diubah oleh Admin; hanya pemilik akun yang bisa mengubahnya di Profil Saya.
+        // Kredensial (username/password) hanya boleh diubah pemilik akun lewat Profil Saya.
         $user->update([
             'name' => $validated['name'],
             'role' => $validated['role'],
@@ -124,18 +109,15 @@ class UserController extends Controller
 
         return redirect()
             ->route('users.index')
-            ->with('success', 'Data pengguna berhasil diperbarui.');
+            ->with('success', 'Data pengguna diperbarui.');
     }
 
-    /**
-     * Menghapus data pengguna (hanya akun petugas_warehouse yang boleh dihapus Admin).
-     */
     public function destroy(Request $request, User $user): RedirectResponse
     {
         abort_if(
             $user->id === $request->user()->id,
             403,
-            'Anda tidak dapat menghapus akun Anda sendiri yang sedang login.'
+            'Tidak bisa menghapus akun sendiri.'
         );
 
         $this->ensureAdminCanManageTarget($user);
@@ -145,16 +127,13 @@ class UserController extends Controller
 
         return redirect()
             ->route('users.index')
-            ->with('success', "Pengguna \"{$userName}\" berhasil dihapus.");
+            ->with('success', "Pengguna \"{$userName}\" dihapus.");
     }
 
-    /**
-     * Mengunci akses agar Admin tidak dapat mengedit atau menghapus akun Supervisor maupun akun Admin.
-     */
     private function ensureAdminCanManageTarget(User $targetUser): void
     {
         if (in_array($targetUser->role, ['supervisor', 'admin'], true)) {
-            abort(403, 'Akses ditolak. Admin tidak diperbolehkan mengedit, mengubah kredensial, atau menghapus akun Admin maupun Supervisor.');
+            abort(403, 'Admin tidak boleh mengubah atau menghapus akun Admin maupun Supervisor.');
         }
     }
 }

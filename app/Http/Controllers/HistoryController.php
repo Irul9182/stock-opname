@@ -9,9 +9,6 @@ use Illuminate\View\View;
 
 class HistoryController extends Controller
 {
-    /**
-     * Menampilkan Riwayat Tugas Stock Opname & Log Aktivitas milik user yang sedang login.
-     */
     public function index(Request $request): View
     {
         $user = $request->user();
@@ -81,20 +78,17 @@ class HistoryController extends Controller
         ]);
     }
 
-    /**
-     * Menampilkan detail riwayat tugas milik user yang sedang login (khususnya Petugas Warehouse).
-     */
     public function show(Request $request, StockOpname $stockOpname): View
     {
         $user = $request->user();
 
         if ($user->role === 'admin') {
-            abort_if($stockOpname->admin_id !== $user->id, 403, 'Anda hanya dapat melihat riwayat tugas milik Anda sendiri.');
+            abort_if($stockOpname->admin_id !== $user->id, 403, 'Hanya bisa melihat riwayat jadwal yang Anda buat.');
         } elseif ($user->role === 'supervisor') {
-            abort_if($stockOpname->supervisor_id !== $user->id, 403, 'Anda hanya dapat melihat riwayat persetujuan milik Anda sendiri.');
+            abort_if($stockOpname->supervisor_id !== $user->id, 403, 'Hanya bisa melihat riwayat laporan yang Anda setujui.');
         } else {
             $hasInspected = $stockOpname->details()->where('petugas_id', $user->id)->exists();
-            abort_if(! $hasInspected, 403, 'Anda hanya dapat melihat riwayat pemeriksaan barang yang pernah Anda kerjakan.');
+            abort_if(! $hasInspected, 403, 'Hanya bisa melihat riwayat barang yang pernah Anda periksa.');
         }
 
         $stockOpname->load([

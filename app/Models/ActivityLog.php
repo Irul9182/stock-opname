@@ -17,11 +17,7 @@ class ActivityLog extends Model
 {
     use HasFactory;
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
+    /** @return array<string, string> */
     protected function casts(): array
     {
         return [
@@ -29,19 +25,12 @@ class ActivityLog extends Model
         ];
     }
 
-    /**
-     * Pengguna yang melakukan aktivitas.
-     *
-     * @return BelongsTo<User, $this>
-     */
+    /** @return BelongsTo<User, $this> */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
     }
 
-    /**
-     * Helper untuk mencatat log aktivitas secara konsisten.
-     */
     public static function record(int $userId, string $aksi, string $deskripsi, ?int $referensiId = null): self
     {
         return self::create([
@@ -52,9 +41,6 @@ class ActivityLog extends Model
         ]);
     }
 
-    /**
-     * Label aksi yang mudah dibaca untuk tampilan UI.
-     */
     public function aksiLabel(): string
     {
         return match ($this->aksi) {
@@ -69,9 +55,6 @@ class ActivityLog extends Model
         };
     }
 
-    /**
-     * Kelas badge Bootstrap untuk tiap jenis aksi.
-     */
     public function badgeClass(): string
     {
         return match ($this->aksi) {

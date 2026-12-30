@@ -16,7 +16,6 @@
         };
     @endphp
 
-    {{-- Info Header --}}
     <div class="card border-0 shadow-sm mb-4">
         <div class="card-body p-4">
             <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
@@ -72,23 +71,22 @@
             @if ($stockOpname->status === 'menunggu_persetujuan')
                 <div class="alert alert-primary small mb-0 mt-3 py-2">
                     <i class="bi bi-hourglass-split me-1"></i>
-                    Laporan ini telah diajukan dan sedang <strong>menunggu persetujuan Supervisor</strong>.
+                    Laporan sudah diajukan dan menunggu persetujuan Supervisor.
                 </div>
             @elseif ($stockOpname->status === 'hitung_ulang')
                 <div class="alert alert-warning small mb-0 mt-3 py-2">
                     <i class="bi bi-arrow-repeat me-1"></i>
-                    Terdapat <strong>{{ $hitungUlang }}</strong> barang yang sedang diminta <strong>Hitung Ulang</strong> kepada Petugas Warehouse.
+                    Ada <strong>{{ $hitungUlang }}</strong> barang yang menunggu hitung ulang dari Petugas Warehouse.
                 </div>
             @elseif (in_array($stockOpname->status, ['dijadwalkan', 'proses'], true) && ! $canSubmitToSupervisor)
                 <div class="alert alert-light border small text-muted mb-0 mt-3 py-2">
                     <i class="bi bi-info-circle me-1"></i>
-                    Tombol <strong>Ajukan ke Supervisor</strong> akan aktif setelah seluruh barang selesai diperiksa oleh Petugas Warehouse (tersisa <strong>{{ $belumDiperiksa }}</strong> barang belum diperiksa).
+                    Tombol <strong>Ajukan ke Supervisor</strong> aktif setelah semua barang diperiksa (tersisa <strong>{{ $belumDiperiksa }}</strong> barang).
                 </div>
             @endif
         </div>
     </div>
 
-    {{-- Ringkasan Angka --}}
     <div class="row g-3 mb-4">
         <div class="col-6 col-md-3">
             <div class="card border-0 shadow-sm h-100">
@@ -124,7 +122,6 @@
         </div>
     </div>
 
-    {{-- Tabel Pencocokan Stok --}}
     <div class="card border-0 shadow-sm">
         <div class="card-header bg-white border-bottom py-3 d-flex align-items-center justify-content-between">
             <h3 class="h6 fw-bold mb-0">
@@ -205,7 +202,7 @@
                                             class="d-inline js-swal-confirm"
                                             data-swal-icon="warning"
                                             data-swal-title="Minta Hitung Ulang?"
-                                            data-swal-text="Petugas Warehouse akan diminta memeriksa ulang stok fisik untuk {{ $detail->barang?->nama_barang ?? 'barang ini' }}."
+                                            data-swal-text="Minta petugas memeriksa ulang stok fisik {{ $detail->barang?->nama_barang ?? 'barang ini' }}?"
                                             data-swal-confirm-text="Ya, Minta Hitung Ulang"
                                             data-swal-cancel-text="Batal"
                                             data-swal-confirm-color="#d97706"
@@ -226,7 +223,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="9" class="text-center text-muted py-4">Tidak ada daftar barang pada jadwal ini.</td>
+                                <td colspan="9" class="text-center text-muted py-4">Belum ada barang di jadwal ini.</td>
                             </tr>
                         @endforelse
                     </tbody>

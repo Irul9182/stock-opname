@@ -9,9 +9,6 @@ use Illuminate\View\View;
 
 class AuthController extends Controller
 {
-    /**
-     * Menampilkan halaman login.
-     */
     public function showLoginForm(): View|RedirectResponse
     {
         if (Auth::check()) {
@@ -21,9 +18,6 @@ class AuthController extends Controller
         return view('auth.login');
     }
 
-    /**
-     * Memproses autentikasi pengguna menggunakan username dan password.
-     */
     public function login(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
@@ -42,14 +36,11 @@ class AuthController extends Controller
 
         return back()
             ->withErrors([
-                'login' => 'Username atau password yang Anda masukkan salah. Silakan coba lagi.',
+                'login' => 'Username atau password salah.',
             ])
             ->onlyInput('username');
     }
 
-    /**
-     * Mengeluarkan pengguna dari sesi aktif.
-     */
     public function logout(Request $request): RedirectResponse
     {
         Auth::logout();
@@ -58,6 +49,6 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('login')
-            ->with('success', 'Anda telah berhasil logout dari sistem.');
+            ->with('success', 'Anda sudah keluar dari akun.');
     }
 }

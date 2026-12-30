@@ -8,9 +8,9 @@
         <div class="card-header bg-white border-bottom py-3 d-flex align-items-center justify-content-between">
             <div>
                 <h2 class="h6 fw-bold mb-0">
-                    <i class="bi bi-calendar-plus text-primary me-1"></i> Form Jadwal Stock Opname Baru
+                    <i class="bi bi-calendar-plus text-primary me-1"></i> Jadwal Stock Opname Baru
                 </h2>
-                <div class="small text-muted">Tentukan tanggal jadwal dan pilih barang yang akan dilakukan pemeriksaan fisik.</div>
+                <div class="small text-muted">Pilih tanggal dan barang yang akan diperiksa.</div>
             </div>
             <a href="{{ route('stock-opnames.index') }}" class="btn btn-outline-secondary btn-sm">
                 <i class="bi bi-arrow-left me-1"></i> Kembali
@@ -22,7 +22,7 @@
                 <div class="alert alert-warning d-flex align-items-center justify-content-between flex-wrap gap-2 mb-0">
                     <div>
                         <i class="bi bi-exclamation-triangle-fill me-2"></i>
-                        Belum ada data barang di master data. Tambahkan data barang terlebih dahulu sebelum membuat jadwal stock opname.
+                        Data barang masih kosong. Tambahkan barang dulu sebelum membuat jadwal.
                     </div>
                     <a href="{{ route('barangs.create') }}" class="btn btn-warning btn-sm fw-semibold">
                         <i class="bi bi-plus-lg me-1"></i> Tambah Barang
@@ -51,7 +51,7 @@
                         <div class="col-12 col-md-8 d-flex align-items-end">
                             <div class="alert alert-info small mb-0 w-100 py-2">
                                 <i class="bi bi-info-circle me-1"></i>
-                                Saat jadwal disimpan, nilai <strong>stok sistem saat ini</strong> dari setiap barang yang dipilih akan otomatis disalin ke detail stock opname dengan status <strong>Belum Diperiksa</strong>.
+                                Stok sistem saat ini otomatis disalin ke jadwal dengan status <strong>Belum Diperiksa</strong>.
                             </div>
                         </div>
                     </div>
@@ -127,7 +127,7 @@
                     <div class="d-flex justify-content-end gap-2">
                         <a href="{{ route('stock-opnames.index') }}" class="btn btn-light border">Batal</a>
                         <button type="submit" class="btn btn-primary">
-                            <i class="bi bi-calendar-check me-1"></i> Buat Jadwal Stock Opname
+                            <i class="bi bi-calendar-check me-1"></i> Simpan Jadwal
                         </button>
                     </div>
                 </form>

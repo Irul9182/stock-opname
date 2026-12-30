@@ -9,7 +9,7 @@
             <div class="card border-0 shadow-sm">
                 <div class="card-header bg-white border-bottom py-3 d-flex align-items-center justify-content-between">
                     <h2 class="h6 fw-bold mb-0">
-                        <i class="bi bi-pencil-square text-warning me-1"></i> Edit Data Barang
+                        <i class="bi bi-pencil-square text-warning me-1"></i> Edit Barang
                     </h2>
                     <a href="{{ route('barangs.index') }}" class="btn btn-outline-secondary btn-sm">
                         <i class="bi bi-arrow-left me-1"></i> Kembali

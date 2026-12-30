@@ -9,9 +9,9 @@
             <div class="row g-2 align-items-center justify-content-between">
                 <div class="col-12 col-md-5">
                     <h2 class="h6 fw-bold mb-0">
-                        <i class="bi bi-calendar2-check text-primary me-1"></i> Daftar Jadwal &amp; Rekap Stock Opname
+                        <i class="bi bi-calendar2-check text-primary me-1"></i> Jadwal &amp; Rekap Stock Opname
                     </h2>
-                    <div class="small text-muted">Buat jadwal, pantau pemeriksaan fisik, minta hitung ulang, dan ajukan laporan ke Supervisor.</div>
+                    <div class="small text-muted">Atur jadwal, cek hasil opname, dan ajukan laporan ke Supervisor.</div>
                 </div>
                 <div class="col-12 col-md-7">
                     <div class="d-flex flex-column flex-sm-row gap-2 justify-content-md-end">
@@ -109,7 +109,7 @@
                                                 class="d-inline js-swal-confirm"
                                                 data-swal-icon="warning"
                                                 data-swal-title="Hapus Jadwal Stock Opname?"
-                                                data-swal-text="Jadwal stock opname tanggal {{ $opname->tanggal_jadwal?->format('d/m/Y') ?? '-' }} akan dihapus secara permanen."
+                                                data-swal-text="Jadwal stock opname tanggal {{ $opname->tanggal_jadwal?->format('d/m/Y') ?? '-' }} akan dihapus permanen."
                                                 data-swal-confirm-text="Ya, Hapus"
                                                 data-swal-cancel-text="Batal"
                                                 data-swal-confirm-color="#dc3545"
@@ -128,7 +128,7 @@
                             <tr>
                                 <td colspan="7" class="text-center text-muted py-5">
                                     <i class="bi bi-calendar2-x fs-2 d-block mb-2 text-secondary"></i>
-                                    Belum ada jadwal stock opname. Klik <strong>Buat Jadwal Baru</strong> untuk memulai.
+                                    Belum ada jadwal stock opname.
                                 </td>
                             </tr>
                         @endforelse

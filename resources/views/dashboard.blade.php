@@ -8,10 +8,10 @@
         $role = $user->role;
 
         $roleSubtitle = match ($role) {
-            'admin' => 'Kelola data pengguna, master barang, jadwal kegiatan stock opname, serta rekap laporan warehouse.',
-            'petugas_warehouse' => 'Pantau jadwal tugas stock opname yang aktif dan catat hasil pemeriksaan stok fisik barang.',
-            'supervisor' => 'Tinjau hasil stock opname dan lakukan persetujuan laporan dari tim warehouse.',
-            default => 'Selamat datang di Sistem Informasi Stock Opname RPX Logistic.',
+            'admin' => 'Kelola pengguna, data barang, jadwal opname, dan laporan warehouse.',
+            'petugas_warehouse' => 'Cek jadwal opname aktif dan input stok fisik barang.',
+            'supervisor' => 'Periksa hasil opname dan setujui laporan dari warehouse.',
+            default => 'Sistem Stock Opname RPX Logistic.',
         };
 
         $roleBadgeClass = match ($role) {
@@ -22,7 +22,6 @@
         };
     @endphp
 
-    {{-- Banner Sapaan --}}
     <div class="card border-0 shadow-sm mb-4 overflow-hidden">
         <div class="card-body p-4" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #ffffff;">
             <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
@@ -39,7 +38,6 @@
         </div>
     </div>
 
-    {{-- Kartu Ringkasan --}}
     <div class="row g-3 mb-4">
         <div class="col-12 col-sm-6 col-xl-3">
             <div class="card border-0 shadow-sm h-100">
@@ -77,7 +75,7 @@
                     <div>
                         <div class="text-muted small fw-medium mb-1">Menunggu Persetujuan</div>
                         <div class="h3 fw-bold text-warning mb-0">{{ number_format($menungguPersetujuan) }}</div>
-                        <div class="small text-muted mt-1">Perlu verifikasi supervisor</div>
+                        <div class="small text-muted mt-1">Menunggu cek supervisor</div>
                     </div>
                     <div class="rounded-3 bg-warning bg-opacity-10 text-warning d-flex align-items-center justify-content-center" style="width: 52px; height: 52px;">
                         <i class="bi bi-hourglass-split fs-4"></i>
@@ -93,7 +91,7 @@
                         <div>
                             <div class="text-muted small fw-medium mb-1">Total Pengguna</div>
                             <div class="h3 fw-bold text-success mb-0">{{ number_format($totalPengguna) }}</div>
-                            <div class="small text-muted mt-1">Akun aktif terdaftar</div>
+                            <div class="small text-muted mt-1">Akun terdaftar</div>
                         </div>
                         <div class="rounded-3 bg-success bg-opacity-10 text-success d-flex align-items-center justify-content-center" style="width: 52px; height: 52px;">
                             <i class="bi bi-people fs-4"></i>
@@ -106,7 +104,7 @@
                         <div>
                             <div class="text-muted small fw-medium mb-1">Tugas Opname Aktif</div>
                             <div class="h3 fw-bold text-success mb-0">{{ number_format($jadwalAktif) }}</div>
-                            <div class="small text-muted mt-1">Dijadwalkan / proses</div>
+                            <div class="small text-muted mt-1">Jadwal berjalan</div>
                         </div>
                         <div class="rounded-3 bg-success bg-opacity-10 text-success d-flex align-items-center justify-content-center" style="width: 52px; height: 52px;">
                             <i class="bi bi-list-check fs-4"></i>
@@ -119,7 +117,7 @@
                         <div>
                             <div class="text-muted small fw-medium mb-1">Laporan Disetujui</div>
                             <div class="h3 fw-bold text-success mb-0">{{ number_format($disetujui) }}</div>
-                            <div class="small text-muted mt-1">Telah disahkan supervisor</div>
+                            <div class="small text-muted mt-1">Sudah disetujui</div>
                         </div>
                         <div class="rounded-3 bg-success bg-opacity-10 text-success d-flex align-items-center justify-content-center" style="width: 52px; height: 52px;">
                             <i class="bi bi-patch-check fs-4"></i>
@@ -130,7 +128,6 @@
         </div>
     </div>
 
-    {{-- Konten Utama Berdasarkan Role --}}
     <div class="row g-4">
         <div class="col-12 col-lg-8">
             <div class="card border-0 shadow-sm h-100">
@@ -185,7 +182,7 @@
                                     <tr>
                                         <td colspan="5" class="text-center text-muted py-4">
                                             <i class="bi bi-inbox fs-3 d-block mb-2 text-secondary"></i>
-                                            Belum ada data kegiatan stock opname saat ini.
+                                            Belum ada kegiatan stock opname.
                                         </td>
                                     </tr>
                                 @endforelse
@@ -228,7 +225,7 @@
                         </a>
                         <div class="alert alert-light border small text-muted mb-0 mt-2">
                             <i class="bi bi-info-circle me-1"></i>
-                            Pastikan jumlah stok fisik diinput sesuai hasil pengecekan aktual di lokasi penyimpanan.
+                            Isi stok fisik sesuai jumlah barang di rak.
                         </div>
                     @elseif ($role === 'supervisor')
                         <a href="{{ route('persetujuan.index') }}" class="btn btn-outline-success text-start d-flex align-items-center justify-content-between">
@@ -241,7 +238,7 @@
                         </a>
                         <div class="alert alert-light border small text-muted mb-0 mt-2">
                             <i class="bi bi-info-circle me-1"></i>
-                            Saat ini terdapat <strong>{{ number_format($menungguPersetujuan) }}</strong> laporan yang menunggu persetujuan.
+                            Ada <strong>{{ number_format($menungguPersetujuan) }}</strong> laporan menunggu persetujuan.
                         </div>
                     @endif
                 </div>

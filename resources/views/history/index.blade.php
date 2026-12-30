@@ -8,14 +8,13 @@
         $role = $user->role;
 
         $tab1Subtitle = match ($role) {
-            'admin' => 'Daftar jadwal stock opname yang pernah Anda buat sebagai Admin.',
-            'petugas_warehouse' => 'Daftar jadwal & barang stock opname yang pernah Anda periksa stok fisiknya.',
-            'supervisor' => 'Daftar laporan stock opname yang pernah Anda setujui sebagai Supervisor.',
-            default => 'Daftar tugas stock opname milik Anda.',
+            'admin' => 'Jadwal stock opname yang Anda buat.',
+            'petugas_warehouse' => 'Jadwal dan barang yang pernah Anda periksa.',
+            'supervisor' => 'Laporan stock opname yang Anda setujui.',
+            default => 'Riwayat tugas stock opname Anda.',
         };
     @endphp
 
-    {{-- Navigasi 2 Tab Bootstrap 5 --}}
     <ul class="nav nav-tabs mb-4" id="historyTabs" role="tablist">
         <li class="nav-item" role="presentation">
             <button
@@ -50,7 +49,6 @@
     </ul>
 
     <div class="tab-content" id="historyTabsContent">
-        {{-- TAB 1: Tugas Stock Opname Saya --}}
         <div
             class="tab-pane fade {{ $activeTab === 'tugas' ? 'show active' : '' }}"
             id="tab-tugas"
@@ -58,7 +56,6 @@
             aria-labelledby="tab-tugas-btn"
             tabindex="0"
         >
-            {{-- Filter Rentang Tanggal & Status --}}
             <div class="card border-0 shadow-sm mb-3">
                 <div class="card-body p-3">
                     <form method="GET" action="{{ route('riwayat-tugas.index') }}">
@@ -196,7 +193,7 @@
                                     <tr>
                                         <td colspan="6" class="text-center text-muted py-5">
                                             <i class="bi bi-inbox fs-2 d-block mb-2 text-secondary"></i>
-                                            Belum ada riwayat tugas stock opname milik Anda.
+                                            Belum ada riwayat tugas.
                                         </td>
                                     </tr>
                                 @endforelse
@@ -218,7 +215,6 @@
             </div>
         </div>
 
-        {{-- TAB 2: Log Aktivitas Saya --}}
         <div
             class="tab-pane fade {{ $activeTab === 'aktivitas' ? 'show active' : '' }}"
             id="tab-aktivitas"
@@ -232,7 +228,7 @@
                         <h2 class="h6 fw-bold mb-0">
                             <i class="bi bi-activity text-primary me-1"></i> Log Aktivitas Saya
                         </h2>
-                        <div class="small text-muted">Urutan catatan aktivitas terbaru yang dilakukan oleh akun Anda.</div>
+                        <div class="small text-muted">Catatan aktivitas terbaru akun Anda.</div>
                     </div>
                     <span class="badge text-bg-light border">{{ $activityLogs->total() }} aktivitas</span>
                 </div>
@@ -271,7 +267,7 @@
                                     <tr>
                                         <td colspan="4" class="text-center text-muted py-5">
                                             <i class="bi bi-journal-x fs-2 d-block mb-2 text-secondary"></i>
-                                            Belum ada catatan aktivitas untuk akun Anda.
+                                            Belum ada catatan aktivitas.
                                         </td>
                                     </tr>
                                 @endforelse

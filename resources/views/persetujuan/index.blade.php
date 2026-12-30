@@ -9,9 +9,9 @@
             <div class="row g-2 align-items-center justify-content-between">
                 <div class="col-12 col-md-6">
                     <h2 class="h6 fw-bold mb-0">
-                        <i class="bi bi-patch-check text-success me-1"></i> Daftar Persetujuan Laporan Stock Opname
+                        <i class="bi bi-patch-check text-success me-1"></i> Persetujuan Laporan
                     </h2>
-                    <div class="small text-muted">Tinjau hasil pemeriksaan stok dan berikan persetujuan (Approve) laporan.</div>
+                    <div class="small text-muted">Periksa hasil opname dan setujui laporan yang masuk.</div>
                 </div>
                 <div class="col-12 col-md-6">
                     <form method="GET" action="{{ route('persetujuan.index') }}" class="d-flex gap-2 justify-content-md-end">
@@ -102,7 +102,7 @@
                             <tr>
                                 <td colspan="7" class="text-center text-muted py-5">
                                     <i class="bi bi-patch-check fs-2 d-block mb-2 text-secondary"></i>
-                                    Belum ada laporan stock opname yang menunggu persetujuan atau telah disetujui.
+                                    Belum ada laporan untuk disetujui.
                                 </td>
                             </tr>
                         @endforelse

@@ -91,7 +91,7 @@
     <div class="card border-0 shadow-sm">
         <div class="card-header bg-white border-bottom py-3 d-flex align-items-center justify-content-between">
             <h3 class="h6 fw-bold mb-0">
-                <i class="bi bi-table text-primary me-1"></i> Rincian Hasil Pemeriksaan Barang
+                <i class="bi bi-table text-primary me-1"></i> Rincian Barang
             </h3>
             <span class="small text-muted">{{ $totalBarang }} item</span>
         </div>
@@ -156,7 +156,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="8" class="text-center text-muted py-4">Tidak ada rincian barang pada laporan ini.</td>
+                                <td colspan="8" class="text-center text-muted py-4">Tidak ada rincian barang.</td>
                             </tr>
                         @endforelse
                     </tbody>

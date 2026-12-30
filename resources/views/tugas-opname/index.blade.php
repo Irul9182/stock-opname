@@ -7,10 +7,10 @@
     <div class="card border-0 shadow-sm">
         <div class="card-header bg-white border-bottom py-3">
             <h2 class="h6 fw-bold mb-0">
-                <i class="bi bi-clipboard2-check text-primary me-1"></i> Daftar Tugas Pemeriksaan Fisik
+                <i class="bi bi-clipboard2-check text-primary me-1"></i> Tugas Pemeriksaan Fisik
             </h2>
             <div class="small text-muted">
-                Menampilkan jadwal stock opname berstatus <strong>Dijadwalkan</strong>, <strong>Proses</strong>, atau <strong>Hitung Ulang</strong>.
+                Jadwal opname yang perlu diperiksa atau dihitung ulang.
             </div>
         </div>
 
@@ -92,7 +92,7 @@
                             <tr>
                                 <td colspan="6" class="text-center text-muted py-5">
                                     <i class="bi bi-clipboard2-check fs-2 d-block mb-2 text-secondary"></i>
-                                    Saat ini belum ada tugas stock opname yang aktif.
+                                    Tidak ada tugas stock opname aktif.
                                 </td>
                             </tr>
                         @endforelse

@@ -13,9 +13,6 @@ use Illuminate\View\View;
 
 class StockOpnameController extends Controller
 {
-    /**
-     * Menampilkan daftar seluruh jadwal & rekap stock opname (Admin).
-     */
     public function index(Request $request): View
     {
         $status = trim((string) $request->input('status', ''));
@@ -40,9 +37,6 @@ class StockOpnameController extends Controller
         ]);
     }
 
-    /**
-     * Menampilkan form pembuatan jadwal stock opname baru dan pemilihan barang.
-     */
     public function create(): View
     {
         $barangs = Barang::orderBy('kode_barang')->get();
@@ -52,9 +46,6 @@ class StockOpnameController extends Controller
         ]);
     }
 
-    /**
-     * Menyimpan jadwal stock opname baru dan menyalin snapshot stok_sistem ke detail.
-     */
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
@@ -62,11 +53,11 @@ class StockOpnameController extends Controller
             'barang_ids' => ['required', 'array', 'min:1'],
             'barang_ids.*' => ['required', 'integer', 'distinct', 'exists:barangs,id'],
         ], [
-            'tanggal_jadwal.required' => 'Tanggal jadwal stock opname wajib diisi.',
-            'tanggal_jadwal.date' => 'Format tanggal jadwal tidak valid.',
-            'barang_ids.required' => 'Pilih minimal 1 barang yang akan diperiksa.',
-            'barang_ids.min' => 'Pilih minimal 1 barang yang akan diperiksa.',
-            'barang_ids.*.exists' => 'Salah satu barang yang dipilih tidak ditemukan.',
+            'tanggal_jadwal.required' => 'Tanggal jadwal wajib diisi.',
+            'tanggal_jadwal.date' => 'Format tanggal tidak valid.',
+            'barang_ids.required' => 'Pilih minimal 1 barang.',
+            'barang_ids.min' => 'Pilih minimal 1 barang.',
+            'barang_ids.*.exists' => 'Salah satu barang tidak ditemukan.',
         ]);
 
         $stockOpname = DB::transaction(function () use ($request, $validated): StockOpname {
@@ -100,7 +91,7 @@ class StockOpnameController extends Controller
             ActivityLog::record(
                 $request->user()->id,
                 'buat_jadwal_opname',
-                "Membuat jadwal stock opname #{$opname->id} untuk tanggal {$opname->tanggal_jadwal?->format('d/m/Y')} sebanyak {$barangs->count()} barang.",
+                "Membuat jadwal opname #{$opname->id} ({$opname->tanggal_jadwal?->format('d/m/Y')}) untuk {$barangs->count()} barang.",
                 $opname->id
             );
 
@@ -109,12 +100,9 @@ class StockOpnameController extends Controller
 
         return redirect()
             ->route('stock-opnames.show', $stockOpname)
-            ->with('success', 'Jadwal stock opname berhasil dibuat dan daftar barang telah disiapkan untuk Petugas Warehouse.');
+            ->with('success', 'Jadwal stock opname berhasil dibuat.');
     }
 
-    /**
-     * Menampilkan halaman detail & pencocokan rekap stock opname (Admin).
-     */
     public function show(StockOpname $stockOpname): View
     {
         $stockOpname->load([
@@ -164,9 +152,6 @@ class StockOpnameController extends Controller
         ]);
     }
 
-    /**
-     * Meminta Petugas Warehouse melakukan hitung ulang pada barang yang berselisih.
-     */
     public function requestRecount(StockOpname $stockOpname, StockOpnameDetail $detail): RedirectResponse
     {
         abort_if($detail->stock_opname_id !== $stockOpname->id, 404);
@@ -174,13 +159,13 @@ class StockOpnameController extends Controller
         if (! in_array($stockOpname->status, ['proses', 'hitung_ulang'], true)) {
             return redirect()
                 ->route('stock-opnames.show', $stockOpname)
-                ->with('error', 'Permintaan hitung ulang hanya dapat dilakukan saat jadwal berstatus Proses atau Hitung Ulang.');
+                ->with('error', 'Hitung ulang hanya bisa diminta saat status Proses atau Hitung Ulang.');
         }
 
         if ($detail->status_kesesuaian !== 'selisih') {
             return redirect()
                 ->route('stock-opnames.show', $stockOpname)
-                ->with('error', 'Hitung ulang hanya dapat diminta pada barang yang berstatus Selisih.');
+                ->with('error', 'Hitung ulang hanya berlaku untuk barang berstatus Selisih.');
         }
 
         $namaBarang = $detail->barang?->nama_barang ?? 'Barang';
@@ -198,28 +183,25 @@ class StockOpnameController extends Controller
             ActivityLog::record(
                 (int) auth()->id(),
                 'minta_hitung_ulang',
-                "Meminta hitung ulang barang {$kodeBarang} - {$namaBarang} pada jadwal stock opname #{$stockOpname->id}.",
+                "Meminta hitung ulang {$kodeBarang} - {$namaBarang} pada jadwal #{$stockOpname->id}.",
                 $stockOpname->id
             );
         });
 
         return redirect()
             ->route('stock-opnames.show', $stockOpname)
-            ->with('success', "Permintaan hitung ulang untuk \"{$namaBarang}\" telah dikirim ke Petugas Warehouse.");
+            ->with('success', "Permintaan hitung ulang untuk \"{$namaBarang}\" sudah dikirim.");
     }
 
-    /**
-     * Mengajukan laporan stock opname yang sudah lengkap ke Supervisor.
-     * Admin hanya boleh mengubah status menjadi menunggu_persetujuan (tidak boleh menyetujui).
-     */
+    // Admin hanya mengajukan ke Supervisor (menunggu_persetujuan), bukan menyetujui laporan.
     public function submitToSupervisor(Request $request, StockOpname $stockOpname): RedirectResponse
     {
-        abort_if($request->user()?->role !== 'admin', 403, 'Hanya Admin yang dapat mengajukan laporan ke Supervisor.');
+        abort_if($request->user()?->role !== 'admin', 403, 'Hanya Admin yang boleh mengajukan laporan ke Supervisor.');
 
         if (! in_array($stockOpname->status, ['proses', 'ditolak'], true)) {
             return redirect()
                 ->route('stock-opnames.show', $stockOpname)
-                ->with('error', 'Laporan hanya dapat diajukan ke Supervisor ketika seluruh pemeriksaan telah berstatus Proses.');
+                ->with('error', 'Laporan hanya bisa diajukan saat status Proses.');
         }
 
         $totalDetails = $stockOpname->details()->count();
@@ -233,7 +215,7 @@ class StockOpnameController extends Controller
         if ($totalDetails === 0 || $unfinishedDetails > 0) {
             return redirect()
                 ->route('stock-opnames.show', $stockOpname)
-                ->with('error', 'Semua barang harus sudah diperiksa dan tidak ada yang menunggu hitung ulang sebelum diajukan ke Supervisor.');
+                ->with('error', 'Pastikan semua barang sudah diperiksa dan tidak menunggu hitung ulang.');
         }
 
         $stockOpname->update([
@@ -245,30 +227,27 @@ class StockOpnameController extends Controller
         ActivityLog::record(
             $request->user()->id,
             'ajukan_ke_supervisor',
-            "Mengajukan laporan stock opname #{$stockOpname->id} tanggal {$stockOpname->tanggal_jadwal?->format('d/m/Y')} ke Supervisor.",
+            "Mengajukan laporan opname #{$stockOpname->id} ({$stockOpname->tanggal_jadwal?->format('d/m/Y')}) ke Supervisor.",
             $stockOpname->id
         );
 
         return redirect()
             ->route('stock-opnames.show', $stockOpname)
-            ->with('success', 'Laporan stock opname berhasil diajukan ke Supervisor (status: Menunggu Persetujuan).');
+            ->with('success', 'Laporan dikirim ke Supervisor untuk persetujuan.');
     }
 
-    /**
-     * Menghapus jadwal stock opname yang masih berstatus dijadwalkan.
-     */
     public function destroy(StockOpname $stockOpname): RedirectResponse
     {
         if ($stockOpname->status !== 'dijadwalkan') {
             return redirect()
                 ->route('stock-opnames.index')
-                ->with('error', 'Hanya jadwal berstatus Dijadwalkan yang dapat dihapus.');
+                ->with('error', 'Hanya jadwal berstatus Dijadwalkan yang bisa dihapus.');
         }
 
         $stockOpname->delete();
 
         return redirect()
             ->route('stock-opnames.index')
-            ->with('success', 'Jadwal stock opname berhasil dihapus.');
+            ->with('success', 'Jadwal stock opname dihapus.');
     }
 }

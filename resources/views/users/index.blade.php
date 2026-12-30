@@ -9,9 +9,9 @@
             <div class="row g-2 align-items-center justify-content-between">
                 <div class="col-12 col-md-5">
                     <h2 class="h6 fw-bold mb-0">
-                        <i class="bi bi-people text-primary me-1"></i> Daftar Pengguna Sistem
+                        <i class="bi bi-people text-primary me-1"></i> Daftar Pengguna
                     </h2>
-                    <div class="small text-muted">Admin hanya dapat mengedit atau menghapus akun Petugas Warehouse. Kredensial diubah mandiri di Profil Saya.</div>
+                    <div class="small text-muted">Admin hanya bisa mengubah atau menghapus akun Petugas Warehouse.</div>
                 </div>
                 <div class="col-12 col-md-7">
                     <div class="d-flex flex-column flex-sm-row gap-2 justify-content-md-end">
@@ -94,7 +94,7 @@
                                                 class="d-inline js-swal-confirm"
                                                 data-swal-icon="warning"
                                                 data-swal-title="Hapus Data Pengguna?"
-                                                data-swal-text="Pengguna {{ $user->name }} ({{ $user->username }}) akan dihapus secara permanen."
+                                                data-swal-text="Akun {{ $user->name }} ({{ $user->username }}) akan dihapus permanen."
                                                 data-swal-confirm-text="Ya, Hapus"
                                                 data-swal-cancel-text="Batal"
                                                 data-swal-confirm-color="#dc3545"
@@ -112,7 +112,7 @@
                                             <i class="bi bi-person-gear me-1"></i>Profil Saya
                                         </a>
                                     @else
-                                        <span class="badge text-bg-light border text-muted" title="Akun Admin dan Supervisor dilindungi dari modifikasi oleh Admin">
+                                        <span class="badge text-bg-light border text-muted" title="Tidak dapat diubah oleh Admin">
                                             <i class="bi bi-shield-lock me-1"></i>Dilindungi
                                         </span>
                                     @endif
@@ -123,7 +123,7 @@
                                 <td colspan="6" class="text-center text-muted py-5">
                                     <i class="bi bi-people fs-2 d-block mb-2 text-secondary"></i>
                                     @if ($search !== '')
-                                        Tidak ada pengguna yang cocok dengan kata kunci <strong>"{{ $search }}"</strong>.
+                                        Pengguna dengan kata kunci <strong>"{{ $search }}"</strong> tidak ditemukan.
                                     @else
                                         Belum ada data pengguna.
                                     @endif

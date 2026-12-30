@@ -11,16 +11,9 @@ use Illuminate\View\View;
 
 class TugasOpnameController extends Controller
 {
-    /**
-     * Daftar status jadwal yang menjadi tugas aktif Petugas Warehouse.
-     *
-     * @var list<string>
-     */
+    /** @var list<string> */
     private const ACTIVE_STATUSES = ['dijadwalkan', 'proses', 'hitung_ulang'];
 
-    /**
-     * Menampilkan daftar jadwal stock opname aktif untuk Petugas Warehouse.
-     */
     public function index(): View
     {
         $tugasList = StockOpname::with(['admin'])
@@ -41,15 +34,12 @@ class TugasOpnameController extends Controller
         ]);
     }
 
-    /**
-     * Menampilkan halaman input pemeriksaan fisik untuk jadwal tertentu.
-     */
     public function show(StockOpname $stockOpname): View|RedirectResponse
     {
         if (! in_array($stockOpname->status, self::ACTIVE_STATUSES, true)) {
             return redirect()
                 ->route('tugas-opname.index')
-                ->with('error', 'Jadwal stock opname ini sudah tidak aktif untuk pemeriksaan fisik.');
+                ->with('error', 'Jadwal ini sudah tidak aktif untuk pemeriksaan.');
         }
 
         $stockOpname->load([
@@ -69,15 +59,12 @@ class TugasOpnameController extends Controller
         ]);
     }
 
-    /**
-     * Menyimpan hasil input stok fisik, menghitung selisih & status kesesuaian otomatis.
-     */
     public function update(Request $request, StockOpname $stockOpname): RedirectResponse
     {
         if (! in_array($stockOpname->status, self::ACTIVE_STATUSES, true)) {
             return redirect()
                 ->route('tugas-opname.index')
-                ->with('error', 'Jadwal stock opname ini sudah tidak dapat diubah.');
+                ->with('error', 'Jadwal ini sudah tidak bisa diubah.');
         }
 
         $validated = $request->validate([
@@ -85,9 +72,9 @@ class TugasOpnameController extends Controller
             'details.*.stok_fisik' => ['nullable', 'integer', 'min:0'],
             'details.*.keterangan' => ['nullable', 'string', 'max:500'],
         ], [
-            'details.required' => 'Data pemeriksaan barang tidak ditemukan.',
+            'details.required' => 'Data pemeriksaan tidak ditemukan.',
             'details.*.stok_fisik.integer' => 'Stok fisik harus berupa angka bulat.',
-            'details.*.stok_fisik.min' => 'Stok fisik tidak boleh kurang dari 0.',
+            'details.*.stok_fisik.min' => 'Stok fisik minimal 0.',
             'details.*.keterangan.max' => 'Keterangan maksimal 500 karakter.',
         ]);
 
@@ -116,7 +103,7 @@ class TugasOpnameController extends Controller
                     continue;
                 }
 
-                // Saat mode hitung ulang, fokus perbarui barang yang diminta hitung ulang atau belum diperiksa.
+                // Pada mode hitung ulang, hanya barang hitung_ulang atau belum_diperiksa yang diperbarui.
                 if ($isRecountMode && ! in_array($detail->status_kesesuaian, ['hitung_ulang', 'belum_diperiksa'], true)) {
                     continue;
                 }
@@ -168,7 +155,7 @@ class TugasOpnameController extends Controller
                     ActivityLog::record(
                         $petugasId,
                         'hitung_ulang_barang',
-                        "Melakukan hitung ulang stok fisik sebanyak {$recountUpdatedCount} barang pada jadwal stock opname #{$stockOpname->id} ({$tanggalLabel}).",
+                        "Menghitung ulang {$recountUpdatedCount} barang pada jadwal #{$stockOpname->id} ({$tanggalLabel}).",
                         $stockOpname->id
                     );
                 }
@@ -177,7 +164,7 @@ class TugasOpnameController extends Controller
                     ActivityLog::record(
                         $petugasId,
                         'input_stok_fisik',
-                        "Menginput hasil pemeriksaan stok fisik sebanyak {$normalUpdatedCount} barang pada jadwal stock opname #{$stockOpname->id} ({$tanggalLabel}).",
+                        "Menginput stok fisik {$normalUpdatedCount} barang pada jadwal #{$stockOpname->id} ({$tanggalLabel}).",
                         $stockOpname->id
                     );
                 }
@@ -187,7 +174,7 @@ class TugasOpnameController extends Controller
         if ($updatedCount === 0) {
             return redirect()
                 ->route('tugas-opname.show', $stockOpname)
-                ->with('error', 'Belum ada nilai stok fisik yang diisi. Silakan masukkan minimal satu angka stok fisik.');
+                ->with('error', 'Isi minimal satu angka stok fisik sebelum menyimpan.');
         }
 
         $remainingRecount = $stockOpname->details()->where('status_kesesuaian', 'hitung_ulang')->count();
@@ -195,11 +182,11 @@ class TugasOpnameController extends Controller
         if ($remainingRecount > 0) {
             return redirect()
                 ->route('tugas-opname.show', $stockOpname)
-                ->with('success', "Berhasil menyimpan {$updatedCount} barang. Masih ada {$remainingRecount} barang yang perlu dihitung ulang.");
+                ->with('success', "{$updatedCount} barang disimpan. Masih ada {$remainingRecount} barang yang perlu dihitung ulang.");
         }
 
         return redirect()
             ->route('tugas-opname.show', $stockOpname)
-            ->with('success', "Berhasil menyimpan hasil pemeriksaan fisik untuk {$updatedCount} barang. Selisih telah dihitung otomatis dan status jadwal kini Proses.");
+            ->with('success', "Stok fisik {$updatedCount} barang disimpan. Selisih sudah dihitung otomatis.");
     }
 }

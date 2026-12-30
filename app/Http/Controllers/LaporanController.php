@@ -10,9 +10,6 @@ use Illuminate\View\View;
 
 class LaporanController extends Controller
 {
-    /**
-     * Menampilkan seluruh riwayat laporan stock opname dengan filter periode dan pencarian.
-     */
     public function index(Request $request): View
     {
         $tanggalDari = trim((string) $request->input('tanggal_dari', ''));
@@ -59,9 +56,6 @@ class LaporanController extends Controller
         ]);
     }
 
-    /**
-     * Menampilkan rincian hasil pemeriksaan stock opname.
-     */
     public function show(StockOpname $stockOpname): View
     {
         $stockOpname->load([
@@ -84,9 +78,6 @@ class LaporanController extends Controller
         ]);
     }
 
-    /**
-     * Menghasilkan dan mengunduh laporan stock opname dalam format PDF.
-     */
     public function downloadPdf(Request $request, StockOpname $stockOpname): Response
     {
         $stockOpname->load([
